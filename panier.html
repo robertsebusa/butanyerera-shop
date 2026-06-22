@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panier</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header>
+    <img src="../image/log1.jpg.jpg" alt="logo" srcset="">
+
+    <nav>
+        <a href="../index.html">Accueil</a>
+        <a href="../html/produits.html">Produits</a>
+        <a href="panier.html">Panier</a>
+        <a href="../html/contact.html">contact</a>
+        <a href="../html/login.html">Login</a>
+    </nav>
+</header>
+
+<section class="featured">
+    <h2>Mon Panier</h2>
+
+    <div id="liste-panier"></div>
+
+    <h3 id="total">Total : 1000000fb</h3>
+
+    <button onclick="viderPanier()" class="btn">
+        Vider le Panier
+    </button>
+
+    <button onclick="commander()" class="btn">
+        Commander
+    </button>
+</section>
+
+<footer>
+    <p>© BUTANYERERA SHOP</p>
+</footer>
+
+<script>
+let panier = JSON.parse(localStorage.getItem("panier")) || [];
+
+function afficherPanier() {
+    let liste = document.getElementById("liste-panier");
+    let total = 0;
+
+    liste.innerHTML = "";
+
+    panier.forEach((produit,index)=>{
+
+        total += produit.prix;
+
+        liste.innerHTML += `
+        <div class="card">
+            <h3>${produit.nom}</h3>
+            <p>${produit.prix} fb</p>
+
+            <button onclick="supprimer(${index})">
+                Supprimer
+            </button>
+        </div>
+        `;
+    });
+
+    document.getElementById("total").innerHTML =
+        "Total : " + total + " fb";
+}
+
+function supprimer(index){
+    panier.splice(index,1);
+
+    localStorage.setItem(
+        "panier",
+        JSON.stringify(panier)
+    );
+
+    afficherPanier();
+}
+
+function viderPanier(){
+    localStorage.removeItem("panier");
+    panier = [];
+    afficherPanier();
+}
+
+function commander(){
+    alert("Commande envoyée avec succès !");
+}
+
+afficherPanier();
+</script>
+
+</body>
+</html>
